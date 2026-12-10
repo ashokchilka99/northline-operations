@@ -156,7 +156,7 @@ html body.northline {
   }
 
   @media (max-width: 1199px) {
-    #sidebar:not(.active) .sidebar-wrapper { visibility: hidden; }
+    #sidebar:not(.active) .sidebar-wrapper { pointer-events: none; }
   }
 
   .nl-skip {

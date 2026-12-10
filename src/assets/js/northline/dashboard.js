@@ -237,13 +237,9 @@ function setupNavigation() {
         const isOpen = !desktop.matches && sidebar.classList.contains('active');
         const hadSidebarFocus = navigation.contains(document.activeElement);
         navigation.inert = !desktop.matches && !isOpen;
+        if (isOpen && !previousOpen) close.focus({ preventScroll: true });
         main.inert = isOpen;
         open.setAttribute('aria-expanded', String(isOpen));
-        if (isOpen && !previousOpen) {
-            requestAnimationFrame(() => {
-                if (open.getAttribute('aria-expanded') === 'true') close.focus({ preventScroll: true });
-            });
-        }
         if (!desktop.matches && !isOpen && previousOpen) {
             const destination = sectionToFocus || (hadSidebarFocus ? open : null);
             requestAnimationFrame(() => {
