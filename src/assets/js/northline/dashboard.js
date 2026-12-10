@@ -231,14 +231,26 @@ function setupNavigation() {
     const desktop = window.matchMedia('(min-width: 1200px)');
     const main = byId('main');
     let previousOpen = false;
+    let sectionToFocus;
 
     function syncSidebar() {
         const isOpen = !desktop.matches && sidebar.classList.contains('active');
+        const hadSidebarFocus = navigation.contains(document.activeElement);
         navigation.inert = !desktop.matches && !isOpen;
         main.inert = isOpen;
         open.setAttribute('aria-expanded', String(isOpen));
-        if (isOpen && !previousOpen) close.focus();
-        if (!desktop.matches && !isOpen && previousOpen && navigation.contains(document.activeElement)) open.focus();
+        if (isOpen && !previousOpen) {
+            requestAnimationFrame(() => {
+                if (open.getAttribute('aria-expanded') === 'true') close.focus({ preventScroll: true });
+            });
+        }
+        if (!desktop.matches && !isOpen && previousOpen) {
+            const destination = sectionToFocus || (hadSidebarFocus ? open : null);
+            requestAnimationFrame(() => {
+                if (open.getAttribute('aria-expanded') === 'false') destination?.focus({ preventScroll: true });
+            });
+        }
+        sectionToFocus = null;
         previousOpen = isOpen;
     }
 
@@ -263,8 +275,13 @@ function setupNavigation() {
     navigation.addEventListener('click', (event) => {
         const link = event.target.closest('a[href^="#"]');
         if (!link) return;
-        if (open.getAttribute('aria-expanded') === 'true') close.click();
-        requestAnimationFrame(() => byId(link.hash.slice(1)).focus({ preventScroll: true }));
+        const destination = byId(link.hash.slice(1));
+        if (open.getAttribute('aria-expanded') === 'true') {
+            sectionToFocus = destination.closest('[hidden]') ? open : destination;
+            close.click();
+        } else {
+            requestAnimationFrame(() => destination.focus({ preventScroll: true }));
+        }
     });
     window.addEventListener('hashchange', selectSection);
     syncSidebar();
