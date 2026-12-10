@@ -82,4 +82,3 @@ test('bundled fixture includes useful comparison data and all filter options', (
     assert.equal(new Set(orders.map(item => item.status)).size, 4);
     assert.equal(new Set(orders.map(item => item.channel)).size, 3);
 });
-

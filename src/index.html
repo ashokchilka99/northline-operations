@@ -1,324 +1,231 @@
-{% set title = 'Dashboard' %}
+{% set title = 'Operations overview' %}
 {% set filename = 'index.html' %}
-
 {% extends 'src/layouts/master.html' %}
 
+{% block title %}Operations overview | Northline{% endblock %}
+{% block favicon %}
+<link rel="icon" type="image/svg+xml" href="./northline.svg">
+{% endblock %}
+{% block bodyAttributes %} class="northline"{% endblock %}
 {% block styles %}
-<link rel="stylesheet" href="/assets/scss/iconly.scss">
+<meta name="description" content="Northline commerce operations dashboard for revenue, sales channels and order fulfillment.">
+<link rel="stylesheet" href="./assets/scss/northline.scss">
+{% endblock %}
+
+{% block sidebar %}
+<div class="sidebar-wrapper" id="workspace-navigation">
+    <div class="sidebar-header">
+        <a class="nl-brand" href="#overview">
+            <img class="nl-brand-mark" src="./northline.svg" alt="" width="36" height="36">
+            <span><span class="nl-brand-name">Northline</span><span class="nl-brand-caption">COMMERCE OPS</span></span>
+        </a>
+        <button class="sidebar-hide nl-icon-button d-xl-none" type="button" aria-label="Close navigation">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+    <nav class="sidebar-menu" aria-label="Workspace">
+        <ul class="menu">
+            <li class="sidebar-title">Workspace</li>
+            <li class="sidebar-item active">
+                <a class="sidebar-link" href="#overview" aria-current="location">
+                    <i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Overview</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a class="sidebar-link" href="#performance">
+                    <i class="bi bi-bar-chart-line" aria-hidden="true"></i><span>Performance</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a class="sidebar-link" href="#orders">
+                    <i class="bi bi-box-seam" aria-hidden="true"></i><span>Orders</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <div class="nl-sidebar-footer">
+        <div class="nl-workspace">
+            <span class="nl-profile" aria-hidden="true">N</span>
+            <span><strong>Northline Commerce</strong><small>Operations workspace</small></span>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block header %}
+<a class="visually-hidden-focusable nl-skip" href="#overview">Skip to main content</a>
+<header class="nl-topbar">
+    <div class="nl-topbar-inner">
+        <button id="open-navigation" class="burger-btn nl-icon-button d-xl-none" type="button"
+            aria-label="Open navigation" aria-controls="workspace-navigation" aria-expanded="false">
+            <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+        <div class="nl-breadcrumb">
+            <span>Workspace</span><i class="bi bi-chevron-right" aria-hidden="true"></i><strong id="active-section">Overview</strong>
+        </div>
+        <div class="nl-topbar-actions">
+            <span class="nl-live-badge"><i class="bi bi-database" aria-hidden="true"></i> Sample data</span>
+            <div class="nl-theme-control">
+                <input class="visually-hidden" type="checkbox" role="switch" id="toggle-dark">
+                <label class="nl-icon-button" for="toggle-dark">
+                    <i class="bi bi-moon-stars nl-theme-moon" aria-hidden="true"></i>
+                    <i class="bi bi-sun nl-theme-sun" aria-hidden="true"></i>
+                    <span class="visually-hidden">Dark appearance</span>
+                </label>
+            </div>
+        </div>
+    </div>
+</header>
 {% endblock %}
 
 {% block content %}
-<div class="page-heading">
-    <h3>Profile Statistics</h3>
-</div> 
-<div class="page-content"> 
-    <section class="row">
-        <div class="col-12 col-lg-9">
-            <div class="row">
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon purple mb-2">
-                                        <i class="iconly-boldShow"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Profile Views</h6>
-                                    <h6 class="font-extrabold mb-0">112.000</h6>
-                                </div>
-                            </div> 
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card"> 
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon blue mb-2">
-                                        <i class="iconly-boldProfile"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Followers</h6>
-                                    <h6 class="font-extrabold mb-0">183.000</h6>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon green mb-2">
-                                        <i class="iconly-boldAdd-User"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Following</h6>
-                                    <h6 class="font-extrabold mb-0">80.000</h6>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon red mb-2">
-                                        <i class="iconly-boldBookmark"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Saved Post</h6>
-                                    <h6 class="font-extrabold mb-0">112</h6>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4>Profile Visit</h4>
-                        </div>
-                        <div class="card-body">
-                            <div id="chart-profile-visit"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-12 col-xl-4">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4>Profile Visit</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-primary" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">Europe</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">862</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-europe"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-success" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">America</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">375</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-america"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-success" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">India</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">625</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-india"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-danger" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">Indonesia</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">1025</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-indonesia"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-xl-8">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4>Latest Comments</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-hover table-lg">
-                                    <thead>
-                                        <tr>
-                                            <th>Name</th>
-                                            <th>Comment</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/5.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Si Cantik</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">Congratulations on your graduation!</p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/2.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Si Ganteng</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">Wow amazing design! Can you make another tutorial for
-                                                    this design?</p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/8.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Singh Eknoor</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">What a stunning design! You are so talented and creative!</p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/3.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Rani Jhadav</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">I love your design! It’s so beautiful and unique! How did you learn to do this?</p>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<main class="nl-main" id="overview" tabindex="-1">
+    <section class="nl-hero" aria-labelledby="overview-heading">
+        <div class="nl-hero-copy">
+            <p class="nl-hero-eyebrow"><i class="bi bi-compass" aria-hidden="true"></i> FULFILLMENT &amp; SALES</p>
+            <h1 class="nl-hero-title" id="overview-heading">Operations overview</h1>
+            <p class="nl-hero-description">Track revenue, channel performance, and order fulfillment.</p>
         </div>
-        <div class="col-12 col-lg-3">
-            <div class="card">
-                <div class="card-body py-4 px-4">
-                    <div class="d-flex align-items-center">
-                        <div class="avatar avatar-xl">
-                            <img src="assets/static/images/faces/1.jpg" alt="Face 1">
-                        </div>
-                        <div class="ms-3 name">
-                            <h5 class="font-bold">John Duck</h5>
-                            <h6 class="text-muted mb-0">@johnducky</h6>
-                        </div>
-                    </div>
-                </div>
+        <div class="nl-hero-actions">
+            <div class="nl-range" role="group" aria-label="Reporting period">
+                <button type="button" data-range="7" aria-pressed="false" disabled>7 days</button>
+                <button type="button" data-range="14" aria-pressed="false" disabled>14 days</button>
+                <button type="button" data-range="30" aria-pressed="true" disabled>30 days</button>
             </div>
-            <div class="card">
-                <div class="card-header">
-                    <h4>Recent Messages</h4>
-                </div>
-                <div class="card-content pb-4">
-                    <div class="recent-message d-flex px-4 py-3">
-                        <div class="avatar avatar-lg">
-                            <img src="assets/static/images/faces/4.jpg">
-                        </div>
-                        <div class="name ms-4">
-                            <h5 class="mb-1">Hank Schrader</h5>
-                            <h6 class="text-muted mb-0">@johnducky</h6>
-                        </div>
-                    </div>
-                    <div class="recent-message d-flex px-4 py-3">
-                        <div class="avatar avatar-lg">
-                            <img src="assets/static/images/faces/5.jpg">
-                        </div>
-                        <div class="name ms-4">
-                            <h5 class="mb-1">Dean Winchester</h5>
-                            <h6 class="text-muted mb-0">@imdean</h6>
-                        </div>
-                    </div>
-                    <div class="recent-message d-flex px-4 py-3">
-                        <div class="avatar avatar-lg">
-                            <img src="assets/static/images/faces/1.jpg">
-                        </div>
-                        <div class="name ms-4">
-                            <h5 class="mb-1">John Dodol</h5>
-                            <h6 class="text-muted mb-0">@dodoljohn</h6>
-                        </div>
-                    </div>
-                    <div class="px-4">
-                        <button class='btn btn-block btn-xl btn-outline-primary font-bold mt-3'>Start Conversation</button>
-                    </div>
-                </div>
-            </div> 
-            <div class="card">
-                <div class="card-header">
-                    <h4>Visitors Profile</h4>
-                </div>
-                <div class="card-body">
-                    <div id="chart-visitors-profile"></div>
-                </div>
+            <div class="nl-range-date"><i class="bi bi-calendar3" aria-hidden="true"></i>
+                <span id="report-dates" aria-live="polite">Loading dates&hellip;</span>
             </div>
         </div>
     </section>
+
+    <noscript><p class="alert alert-warning mt-3">Enable JavaScript to load the reporting data and dashboard controls.</p></noscript>
+    <div class="nl-panel nl-report-state" id="report-loading" role="status">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Loading order data&hellip;
+    </div>
+    <div class="nl-panel nl-report-state" id="report-error" hidden>
+        <p class="mb-1 fw-semibold" role="alert">Order data could not be loaded.</p>
+        <p class="nl-panel-subtitle mb-3">Check your connection or the data file, then try again.</p>
+        <button class="nl-button" type="button" id="retry-report"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Retry</button>
+    </div>
+    <div id="report" hidden>
+        <div class="nl-kpi-grid" aria-label="Key metrics" role="group">
+            {% for metric in [
+                { key: 'revenue', label: 'Net revenue', icon: 'currency-dollar', tone: 'indigo' },
+                { key: 'orders', label: 'Total orders', icon: 'box-seam', tone: 'blue' },
+                { key: 'averageOrderValue', label: 'Average order value', icon: 'receipt', tone: 'amber' },
+                { key: 'deliveryRate', label: 'Delivery rate', icon: 'truck', tone: 'teal' }
+            ] %}
+            <section class="nl-kpi" data-metric="{{ metric.key }}" aria-labelledby="metric-{{ metric.key }}">
+                <div class="nl-kpi-head">
+                    <h2 class="nl-kpi-label" id="metric-{{ metric.key }}">{{ metric.label }}</h2>
+                    <span class="nl-kpi-icon" data-tone="{{ metric.tone }}"><i class="bi bi-{{ metric.icon }}" aria-hidden="true"></i></span>
+                </div>
+                <p class="nl-kpi-value" data-value></p>
+                <div class="nl-kpi-foot"><span class="nl-delta" data-delta></span><span class="nl-metric-note" data-comparison></span></div>
+            </section>
+            {% endfor %}
+        </div>
+
+        <section class="nl-analysis-grid" id="performance" aria-label="Performance" tabindex="-1">
+            <section class="nl-panel" aria-labelledby="trend-heading">
+                <div class="nl-panel-head">
+                    <div>
+                        <h2 class="nl-panel-title" id="trend-heading">Revenue trend</h2>
+                        <p class="nl-panel-subtitle">Daily order value after returns</p>
+                    </div>
+                    <span class="nl-chart-legend">Net revenue</span>
+                </div>
+                <div class="nl-chart" id="revenue-chart"></div>
+            </section>
+            <section class="nl-panel" aria-labelledby="channel-heading">
+                <div class="nl-panel-head">
+                    <div>
+                        <h2 class="nl-panel-title" id="channel-heading">Sales by channel</h2>
+                        <p class="nl-panel-subtitle">Share of net revenue</p>
+                    </div>
+                    <span class="nl-panel-icon" aria-hidden="true"><i class="bi bi-pie-chart"></i></span>
+                </div>
+                <div class="nl-channel-mix" id="channel-mix" aria-hidden="true"></div>
+                <ul class="nl-channels" id="channels"></ul>
+            </section>
+        </section>
+
+        <section class="nl-panel nl-orders" id="orders" aria-labelledby="orders-heading" tabindex="-1">
+            <div class="nl-panel-head">
+                <div>
+                    <h2 class="nl-panel-title" id="orders-heading">Orders</h2>
+                    <p class="nl-panel-subtitle">Track fulfillment across every sales channel.</p>
+                </div>
+                <button class="nl-button" type="button" id="export-orders"><i class="bi bi-download" aria-hidden="true"></i> Export CSV</button>
+            </div>
+            <div class="nl-orders-controls">
+                <div class="nl-search">
+                    <label class="visually-hidden" for="order-search">Search orders</label>
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input class="form-control" id="order-search" type="search" placeholder="Search order, customer, or channel" autocomplete="off">
+                </div>
+                <div class="nl-status-filter">
+                    <label class="visually-hidden" for="order-status">Filter by status</label>
+                    <select class="form-select" id="order-status">
+                        <option value="all">All statuses</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-responsive nl-table-wrap" role="region" aria-label="Scrollable orders table" tabindex="0">
+                <table class="table nl-table mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Channel</th>
+                            <th scope="col">Date</th><th scope="col">Status</th><th scope="col" class="text-end">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="order-rows"></tbody>
+                </table>
+            </div>
+            <div class="nl-empty" id="orders-empty" hidden>
+                <i class="bi bi-inbox" aria-hidden="true"></i>
+                <p class="mb-1 fw-semibold" id="empty-heading"></p>
+                <p class="nl-panel-subtitle mb-3" id="empty-description"></p>
+                <button class="nl-button" type="button" id="clear-filters">Clear filters</button>
+            </div>
+            <div class="nl-table-footer">
+                <p id="order-count" class="mb-0" role="status" aria-atomic="true"></p>
+                <nav class="nl-pagination" id="pagination" aria-label="Orders pagination">
+                    <button class="nl-icon-button" type="button" id="previous-page" aria-label="Previous page">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <span id="page-number"></span>
+                    <button class="nl-icon-button" type="button" id="next-page" aria-label="Next page">
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </nav>
+            </div>
+        </section>
+    </div>
+</main>
+
+<div class="modal fade" id="order-detail" tabindex="-1" aria-labelledby="detail-title">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="detail-title">Order details</h2>
+                <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <dl class="row gy-2 mb-0">
+                    <dt class="col-5">Customer</dt><dd class="col-7" data-detail="customer"></dd>
+                    <dt class="col-5">Channel</dt><dd class="col-7" data-detail="channel"></dd>
+                    <dt class="col-5">Order date</dt><dd class="col-7" data-detail="date"></dd>
+                    <dt class="col-5">Status</dt><dd class="col-7" data-detail="status"></dd>
+                    <dt class="col-5">Order amount</dt><dd class="col-7" data-detail="amount"></dd>
+                </dl>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}
+
+{% block footer %}{% endblock %}
 {% block js %}
-<!-- Need: Apexcharts -->
-<script src="assets/extensions/apexcharts/apexcharts.min.js"></script>
-<script src="assets/static/js/pages/dashboard.js"></script>
+<script type="module" src="./assets/js/northline/dashboard.js"></script>
 {% endblock %}

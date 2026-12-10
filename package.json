@@ -4,7 +4,8 @@
   "description": "Free and Open-source Bootstrap 5 Admin Dashboard Template and Landing Page",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && npm run prettify",
+    "build": "vite build && prettier --write \"dist/*.html\"",
+    "test": "node --test tests/northline.test.mjs",
     "watch": "vite build --watch",
     "prod-rtl": "npm run build && rtl",
     "rtl": "rtlcss -d \"dist/assets/compiled/css\" -e \".rtl.css\" && find . -type f -name '*.rtl.rtl.css' -delete",

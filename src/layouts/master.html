@@ -4,29 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }} - {{ web_title }}</title>
+    <title>{% block title %}{{ title }} - {{ web_title }}{% endblock %}</title>
     {% block stylesfirst %}{% endblock %}
     <link rel="stylesheet" href="assets/scss/app.scss">
     <link rel="stylesheet" href="assets/scss/themes/dark/app-dark.scss">
-    <link rel="shortcut icon" href="assets/static/images/logo/favicon.svg" type="image/x-icon">
+    {% block favicon %}<link rel="shortcut icon" href="assets/static/images/logo/favicon.svg" type="image/x-icon">
     <link rel="shortcut icon" href="assets/static/images/logo/favicon.png" type="image/png">
+    {% endblock %}
     {% block styles %}{% endblock %}
 </head>
 
-<body>
+<body{% block bodyAttributes %}{% endblock %}>
     <script src="assets/static/js/initTheme.js"></script>
     <div id="app">
         <div id="sidebar">
-            {% include "src/layouts/sidebar.html" %}
+            {% block sidebar %}{% include "src/layouts/sidebar.html" %}{% endblock %}
         </div>
         <div id="main">
-            <header class="mb-3">
+            {% block header %}<header class="mb-3">
                 <a href="#" class="burger-btn d-block d-xl-none">
                     <i class="bi bi-justify fs-3"></i>
                 </a>
-            </header>
+            </header>{% endblock %}
             {% block content %}{% endblock %}
-            {% include '../partials/footer.html' %}
+            {% block footer %}{% include '../partials/footer.html' %}{% endblock %}
         </div>
     </div>
     <script src="assets/static/js/components/dark.js"></script>
