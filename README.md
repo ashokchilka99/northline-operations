@@ -2,6 +2,10 @@
 
 Northline is a commerce operations dashboard built in the [Mazer Bootstrap 5 template](https://github.com/zuramai/mazer) for a front-end customization assessment. It brings sales and fulfillment metrics together with an order queue driven by a single JSON feed.
 
+[Open the live dashboard](https://ashokchilka99.github.io/northline-operations/)
+
+![Northline desktop dashboard with KPI cards, revenue trend, channel breakdown, and orders](docs/northline-desktop.png)
+
 ## Run locally
 
 Use Node.js 20 or newer and Yarn Classic 1.22.
